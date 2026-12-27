@@ -26,7 +26,10 @@ jobs:
     # Needs a full Xcode install (not just Command Line Tools): WQShortcuts.swift
     # and its App Intents metadata are compiled with Xcode's
     # appintentsmetadataprocessor, which the CLT image doesn't ship.
-    runs-on: macos-26
+    # Use a standard hosted runner; the macos-*-xlarge labels require a
+    # separately enabled larger-runner pool and can remain queued forever.
+    runs-on: macos-15
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
