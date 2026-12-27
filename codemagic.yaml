@@ -1,26 +1,13 @@
 workflows:
-  ios-unsigned-workflow:
-    name: Build Unsigned IPA
+  wqfiles-build:
+    name: Build WQFiles IPA
     max_build_duration: 60
     environment:
       xcode: latest
     scripts:
-      - name: Build Unsigned App
+      - name: Run Build Script
         script: |
-          # ค้นหาไฟล์ .xcworkspace หรือ .xcodeproj อัตโนมัติและสั่ง Build แบบไม่ Sign
-          xcodebuild build \
-            -project *.xcodeproj \
-            -scheme WQFiles \
-            -configuration Release \
-            -sdk iphoneos \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            SYMROOT=$PWD/build
-      - name: Package IPA
-        script: |
-          mkdir -p Payload
-          cp -r build/Release-iphoneos/*.app Payload/
-          zip -r WQFiles-unsigned.ipa Payload
+          chmod +x build.sh
+          WQ_SKIP_PREFLIGHT=1 ./build.sh
     artifacts:
-      - WQFiles-unsigned.ipa
+      - WQFiles.ipa
